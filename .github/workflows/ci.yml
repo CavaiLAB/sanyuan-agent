@@ -24,7 +24,7 @@ jobs:
   # 代码质量
   # ============================================
   ruff:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted", "linux", "x64", "dell-001", "ci"]') }}
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.2.0
@@ -38,7 +38,7 @@ jobs:
   # 边界测试：核心不能导入宿主侧的包，核心可以独立运行
   # ============================================
   boundary:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted", "linux", "x64", "dell-001", "ci"]') }}
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.2.0
@@ -58,7 +58,7 @@ jobs:
   # 原仓库的服务层、媒体适配层，加上它们改名后的对应名（暂定）
   # ============================================
   static-scan:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted", "linux", "x64", "dell-001", "ci"]') }}
     steps:
       - uses: actions/checkout@v6
       - name: Scan core for forbidden host-package imports
@@ -77,7 +77,7 @@ jobs:
   # 单元测试：核心自带的测试 + 工作区级测试
   # ============================================
   unit:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted", "linux", "x64", "dell-001", "ci"]') }}
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.2.0
@@ -104,7 +104,7 @@ jobs:
   # 独立安装：核心只靠自己的依赖就能装上、跑起来
   # ============================================
   standalone-install:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted", "linux", "x64", "dell-001", "ci"]') }}
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.2.0
@@ -123,7 +123,7 @@ jobs:
   # 旧名残留检查：剩下的旧名都要登记在 tools/migration/rename/exceptions.tsv
   # ============================================
   residue:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted", "linux", "x64", "dell-001", "ci"]') }}
     steps:
       - uses: actions/checkout@v6
       - name: Check for unregistered old names
